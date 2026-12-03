@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runnin 4 Sweets | The Sweetest Shop in Rexburg, Idaho</title>
+<meta name="description" content="Runnin 4 Sweets in Rexburg, Idaho: international candy, 100+ root beers, 350+ bottled sodas, and old-time favorites.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#e8457a; --pink-dark:#c22f62; --mint:#3fb8a6; --cream:#fff8f0;
+    --choc:#4a2c22; --soft:#fde3ea; --line:#f1d5c8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--choc);line-height:1.65}
+  h1,h2,h3,.logo{font-family:'Fredoka',sans-serif;line-height:1.2}
+  a{color:var(--pink-dark)}
+  img{max-width:100%;display:block}
+
+  /* Header + tabs */
+  header{background:#fff;border-bottom:4px dashed var(--pink);position:sticky;top:0;z-index:10}
+  .bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.8rem 1.2rem}
+  .logo{font-size:1.7rem;color:var(--pink);font-weight:700;cursor:pointer}
+  .logo span{color:var(--mint)}
+  nav{display:flex;gap:.3rem;flex-wrap:wrap}
+  nav button{font:700 1rem 'Nunito',sans-serif;border:none;background:none;color:var(--choc);padding:.5rem .9rem;border-radius:999px;cursor:pointer}
+  nav button:hover{background:var(--soft)}
+  nav button.active{background:var(--pink);color:#fff}
+
+  .page{display:none;animation:fade .3s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .wrap{max-width:1100px;margin:auto;padding:3rem 1.2rem}
+  .narrow{max-width:760px}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--pink),#f08fae 55%,var(--mint));color:#fff;text-align:center;padding:5rem 1.2rem 4.5rem}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem)}
+  .hero p{font-size:1.25rem;margin-top:.5rem;opacity:.95}
+
+  .btn{display:inline-block;margin-top:1.2rem;background:var(--pink);color:#fff;font-weight:700;padding:.75rem 1.5rem;border-radius:999px;border:none;cursor:pointer;font-size:1rem;text-decoration:none}
+  .btn:hover{background:var(--pink-dark)}
+  .btn.alt{background:var(--mint)}
+
+  .intro{text-align:center}
+  .intro h2,.section-title{font-size:2rem;color:var(--pink);margin-bottom:1rem}
+  .intro p{font-size:1.15rem;margin-bottom:.8rem}
+
+  /* Cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+  .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(74,44,34,.08);border:1px solid var(--line)}
+  .card img{width:100%;height:200px;object-fit:cover}
+  .card div{padding:1.2rem 1.3rem 1.5rem}
+  .card h3{color:var(--pink);font-size:1.35rem;margin-bottom:.4rem}
+  .center{text-align:center}
+
+  /* Recommendation bubble (Home only) */
+  .rec-bubble{position:fixed;right:1.2rem;bottom:1.2rem;z-index:20;
+    background:var(--pink);color:#fff;text-decoration:none;font-weight:700;
+    padding:.8rem 1.2rem;border-radius:999px 999px 6px 999px;
+    box-shadow:0 8px 20px rgba(232,69,122,.4);display:flex;align-items:center;gap:.45rem;
+    animation:bob 2.5s ease-in-out infinite}
+  .rec-bubble:hover{background:var(--pink-dark);color:#fff}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+  /* Inventory */
+  .inv{background:#fff;border-radius:18px;padding:1.6rem;margin-bottom:1.4rem;border-left:8px solid var(--pink);box-shadow:0 4px 12px rgba(74,44,34,.06)}
+  .inv:nth-child(even){border-left-color:var(--mint)}
+  .inv h3{font-size:1.4rem;margin-bottom:.3rem}
+  .badge{display:inline-block;background:var(--soft);color:var(--pink-dark);font-weight:700;font-size:.85rem;padding:.15rem .7rem;border-radius:999px;margin-left:.4rem;vertical-align:middle}
+  .placeholder{margin-top:.8rem;padding:.8rem;border:2px dashed var(--line);border-radius:12px;color:#a07a6c;font-style:italic;font-size:.95rem}
+  .note{text-align:center;margin-top:2rem;background:var(--soft);padding:1rem;border-radius:14px}
+
+  /* Reviews */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin:2rem 0}
+  .review{background:#fff;border-radius:16px;padding:1.4rem;border:2px dashed var(--line);color:#a07a6c;font-style:italic}
+  .stars{color:#f5b301;font-style:normal;font-size:1.2rem;margin-bottom:.4rem}
+  .cta{background:#fff;border-radius:18px;padding:2rem;text-align:center;box-shadow:0 6px 18px rgba(74,44,34,.08)}
+  .cta .btn{margin:.8rem .3rem 0}
+
+  /* About */
+  .story p{font-size:1.1rem;margin-bottom:1.1rem}
+  .sig{font-family:'Fredoka',sans-serif;font-size:1.4rem;color:var(--pink);margin-top:1rem}
+  .contact{background:#fff;border-radius:18px;padding:1.8rem;margin-top:2.5rem;border-top:6px solid var(--mint)}
+  .contact h2{color:var(--mint);margin-bottom:.8rem}
+  .contact p{margin-bottom:.4rem}
+
+  footer{background:var(--choc);color:#f6e7df;text-align:center;padding:2.5rem 1.2rem;font-size:.95rem}
+  footer strong{color:#fff}
+  footer a{color:#ffb3c9}
+  footer p{margin:.25rem 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo" onclick="show('home')">Runnin <span>4</span> Sweets</div>
+    <nav>
+      <button data-tab="home" class="active">Home</button>
+      <button data-tab="inventory">Inventory</button>
+      <button data-tab="reviews">Reviews</button>
+      <button data-tab="about">About Us</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Runnin 4 Sweets</h1>
+    <p>The Sweetest Shop in Rexburg, Idaho</p>
+  </div>
+
+  <div class="wrap narrow intro">
+    <h2>Welcome!</h2>
+    <p>We are avid runners and lovers of almost anything sweet. We've always joked that we exercise to burn off the sweets we love so much, hence the name, Runnin 4 Sweets.</p>
+    <p>We truly believe there's something magical about sweets and chocolate that makes everyone's day a little brighter.</p>
+    <button class="btn" onclick="show('about')">Read Our Story →</button>
+  </div>
+
+  <div class="wrap" style="padding-top:0">
+    <h2 class="section-title center">What You'll Find</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="http://storage.googleapis.com/wzukusers/user-25830043/images/5834d3a732ea6itL8raM/candy-bars_d400.jpg" alt="International candy bars">
+        <div><h3>International Favorites</h3>
+        <p>No money to travel abroad for your favorite treat? Now you don't have to. We carry one of the largest selections of international sweets in Eastern Idaho.</p></div>
+      </div>
+      <div class="card">
+        <img src="http://storage.googleapis.com/wzukusers/user-25830043/images/5834d3d2331e0sHVWg5m/root-beer_d400.jpg" alt="Glass-bottle root beers">
+        <div><h3>Hundreds of Sodas</h3>
+        <p>We have the largest selection of glass-bottle sodas in Eastern Idaho, including over 100 different root beers. Stop by to see if your favorite is in stock.</p></div>
+      </div>
+      <div class="card">
+        <img src="http://storage.googleapis.com/wzukusers/user-25830043/images/5834d3f327d99WumGW8u/old-fashioned-candy-store_d400.jpg" alt="Old-fashioned candy">
+        <div><h3>Old Time Favorites</h3>
+        <p>Find your childhood favorites like Wax Bottles, Pop Rocks and Razzles, plus sodas from the past like Grape Nehi and Cheerwine.</p></div>
+      </div>
+    </div>
+    <div class="center"><button class="btn alt" onclick="show('inventory')">Browse Our Inventory →</button></div>
+  </div>
+
+  <a class="rec-bubble" href="https://www.facebook.com/Runnin4Sweets/reviews" target="_blank" rel="noopener">
+    🍬 Leave a recommendation
+  </a>
+</section>
+
+<!-- INVENTORY -->
+<section id="inventory" class="page">
+  <div class="wrap narrow">
+    <h1 class="section-title center" style="font-size:2.5rem">Our Sweets</h1>
+    <p class="center" style="margin-bottom:2rem;font-size:1.1rem">Hundreds of candies, chocolates and sodas from across the U.S. and around the world. Almost half of what we carry came from customers asking us to find their all-time favorite treat. Don't see yours? Ask us!</p>
+
+    <div class="inv">
+      <h3>International Favorites</h3>
+      <p>Treats from around the globe, without the plane ticket. Our international selection is one of the largest in Eastern Idaho.</p>
+      <div class="placeholder">Add product names or photos here</div>
+    </div>
+    <div class="inv">
+      <h3>Root Beers <span class="badge">100+ varieties</span></h3>
+      <p>The largest root beer selection in Eastern Idaho, all in glass bottles. Come try one you've never heard of.</p>
+      <div class="placeholder">Add product names or photos here</div>
+    </div>
+    <div class="inv">
+      <h3>Bottled Sodas <span class="badge">350+ varieties</span></h3>
+      <p>Classic, rare, quirky and hard-to-find sodas in glass bottles.</p>
+      <div class="placeholder">Add product names or photos here</div>
+    </div>
+    <div class="inv">
+      <h3>Old Time Favorites</h3>
+      <p>Wax Bottles, Pop Rocks, Razzles, Grape Nehi, Cheerwine and more of the candy and sodas you grew up with.</p>
+      <div class="placeholder">Add product names or photos here</div>
+    </div>
+    <div class="inv">
+      <h3>Chocolate &amp; Candy</h3>
+      <p>Everyday favorites and new discoveries.</p>
+      <div class="placeholder">Add product names or photos here</div>
+    </div>
+
+    <p class="note">Inventory changes often. Call <a href="tel:+12083592534">(208) 359-2534</a> to check whether your favorite is in stock.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="page">
+  <div class="wrap narrow">
+    <h1 class="section-title center" style="font-size:2.5rem">What Our Customers Say</h1>
+    <p class="center" style="font-size:1.1rem">We love our customers, and they're the reason our shelves look the way they do. Here's what some of them have to say.</p>
+
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div>Paste a real customer review here, followed by their first name or initial.</div>
+      <div class="review"><div class="stars">★★★★★</div>Paste a real customer review here, followed by their first name or initial.</div>
+      <div class="review"><div class="stars">★★★★★</div>Paste a real customer review here, followed by their first name or initial.</div>
+    </div>
+
+    <div class="cta">
+      <h2 style="color:var(--pink)">Been in to see us?</h2>
+      <p>We'd love to hear about your visit.</p>
+      <a class="btn" href="https://www.facebook.com/Runnin4Sweets/" target="_blank" rel="noopener">Review us on Facebook</a>
+      <a class="btn alt" href="#" target="_blank" rel="noopener">Review us on Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <div class="wrap narrow story">
+    <h1 class="section-title center" style="font-size:2.5rem">Our Story</h1>
+    <p>We are avid runners and lovers of almost anything sweet. We've always joked that we exercise to burn off the sweets we love so much, hence the name, Runnin 4 Sweets.</p>
+    <p>We truly believe there is something magical about sweets and chocolate that makes everyone's day a little brighter and happier.</p>
+    <p>When we first opened the shop, we mainly carried the candy and chocolate we knew and enjoyed. But as we sought out our customers' favorite sweets, we discovered many wonderful new treats, and plenty of them have become our new favorites!</p>
+    <p>Today our store is more than double the size it was when we opened in 2011. Almost half of the candy, chocolate and sodas we carry are there because loyal customers encouraged us to find their "all-time favorite" treat. Thanks to them, we now carry hundreds of popular sweets from all over the U.S. and around the world. We also have the largest root beer selection in Eastern Idaho, with over 100 root beers and more than 350 other bottled sodas.</p>
+    <p>If you are what you eat, then truly we are the sweetest people, and Runnin 4 Sweets is the sweetest place in Rexburg!</p>
+    <p class="sig">Mike and Patti Lehman</p>
+
+    <div class="contact">
+      <h2>Contact Us</h2>
+      <p><strong>Store Hours:</strong> Mon–Sat, 11:00am–8:00pm</p>
+      <p><strong>Phone:</strong> <a href="tel:+12083592534">(208) 359-2534</a></p>
+      <p><strong>Email:</strong> <a href="mailto:Patti@runnin4sweets.com">Patti@runnin4sweets.com</a></p>
+      <p><strong>Address:</strong> 58 East Main Street, Rexburg, ID 83440</p>
+      <p><a href="https://www.facebook.com/Runnin4Sweets/" target="_blank" rel="noopener">Follow us on Facebook</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>Runnin 4 Sweets</strong> · 58 East Main Street, Rexburg, ID 83440</p>
+  <p>Mon–Sat 11:00am–8:00pm · <a href="tel:+12083592534">(208) 359-2534</a> · <a href="mailto:Patti@runnin4sweets.com">Patti@runnin4sweets.com</a></p>
+  <p><a href="https://www.facebook.com/Runnin4Sweets/" target="_blank" rel="noopener">Facebook</a></p>
+  <p style="margin-top:.8rem;opacity:.7">© <span id="yr"></span> Runnin 4 Sweets. All rights reserved.</p>
+</footer>
+
+<script>
+  function show(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+    document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
